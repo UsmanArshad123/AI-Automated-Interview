@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Signup - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/login.css" />
+    <link rel="stylesheet" href="/styles/interview-signup.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <% if (error) { %>
+      <div class="user-message user-message--error"><%= error %></div>
+      <% } %>
+
+      <div class="signup-container">
+        <!-- Interview Information -->
+        <div class="interview-info">
+          <div class="position-title">📝 <%= position.title %></div>
+          <div class="company-info">
+            📍 <%= position.location %> • 💼 <%= position.jobType %><br />
+            ⏰ Experience Required: <%= position.experienceRequired %> years
+          </div>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="welcome-message">
+          <strong>🎉 Congratulations!</strong><br />
+          Your CV has been approved for the position above. Please create your
+          account to proceed with the interview process.
+        </div>
+
+        <h2 class="signup-heading">Create Your Interview Account</h2>
+
+        <!-- Pre-filled Information Notice -->
+        <div class="prefilled-info">
+          <strong>ℹ️ Note:</strong> Your name and email have been pre-filled
+          based on your CV. You can modify them if needed.
+        </div>
+
+        <form
+          action="/interview-signup/<%= token %>"
+          method="POST"
+          class="signup-form"
+        >
+          <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            value="<%= oldInput.name %>"
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value="<%= oldInput.email %>"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Create Password (min 5 characters)"
+            required
+            minlength="5"
+          />
+
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            required
+            minlength="5"
+          />
+
+          <button type="submit">Create Account & Continue</button>
+
+          <div class="login-link-container">
+            Already have an account?
+            <a href="/interview-login/<%= token %>" class="login-link">
+              Login here
+            </a>
+          </div>
+        </form>
+
+        <div class="signup-footer">
+          <p>
+            🔒 Your information is secure and will only be used for the
+            interview process.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Simple client-side password validation
+      document
+        .querySelector(".signup-form")
+        .addEventListener("submit", function (e) {
+          const password = document.querySelector(
+            'input[name="password"]'
+          ).value;
+          const confirmPassword = document.querySelector(
+            'input[name="confirmPassword"]'
+          ).value;
+
+          if (password !== confirmPassword) {
+            e.preventDefault();
+            alert("Passwords do not match!");
+            return false;
+          }
+
+          if (password.length < 5) {
+            e.preventDefault();
+            alert("Password must be at least 5 characters long!");
+            return false;
+          }
+        });
+    </script>
+  </body>
+</html>

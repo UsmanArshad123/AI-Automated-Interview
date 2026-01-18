@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Interview - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/interview-active.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <!-- Start Screen (shown initially) -->
+      <div class="start-screen" id="start-screen">
+        <div class="start-content">
+          <h1>🎬 Ready to Begin Your Interview?</h1>
+          <p class="start-description">
+            Before we start, please note:
+          </p>
+          <ul class="start-requirements">
+            <li>✅ Your camera and microphone will be accessed</li>
+            <li>✅ The interview will be conducted in full-screen mode</li>
+            <li>✅ Exiting full-screen or switching tabs will terminate the interview</li>
+            <li>✅ You have <strong>one chance</strong> - violations result in termination</li>
+          </ul>
+          <p class="start-note">
+            Click the button below to grant permissions and enter full-screen mode.
+          </p>
+          <button class="btn btn-primary btn-large" id="begin-interview-btn">
+            🚀 Begin Interview
+          </button>
+        </div>
+      </div>
+
+      <!-- Interview Guidelines Screen (shown after permissions, before photo capture) -->
+      <div class="guidelines-screen" id="guidelines-screen" style="display: none;">
+        <div class="guidelines-content">
+          <h1>📋 Interview Guidelines & Instructions</h1>
+          <p class="subtitle">Please read these carefully before proceeding. Following these guidelines ensures a smooth interview experience.</p>
+
+          <!-- Section 1: Seating Position -->
+          <div class="guidelines-section">
+            <h2><span class="icon">💺</span>How to Sit Properly</h2>
+            <ul class="guidelines-list">
+              <li><strong>Sit upright</strong> in a comfortable chair with back support</li>
+              <li><strong>Position yourself</strong> approximately 50-70cm (arm's length) from the camera</li>
+              <li><strong>Center your face</strong> in the camera frame - your full face and shoulders should be visible</li>
+              <li><strong>Ensure good lighting</strong> - face the light source, avoid backlighting</li>
+              <li><strong>Plain background</strong> preferred - avoid cluttered or distracting backgrounds</li>
+              <li><strong>Stay still</strong> - maintain your position throughout the interview</li>
+            </ul>
+          </div>
+
+          <!-- Section 2: Prohibited Actions -->
+          <div class="guidelines-section">
+            <h2><span class="icon">🚫</span>Strictly Prohibited</h2>
+            <ul class="guidelines-list warning">
+              <li><strong>NO earphones, earbuds, or any ear devices</strong> - both ears must be clearly visible</li>
+              <li><strong>NO looking away</strong> from the screen for extended periods (>3 seconds)</li>
+              <li><strong>NO turning your head</strong> excessively (>35° horizontally, >25° vertically)</li>
+              <li><strong>NO other people</strong> in the frame or room during the interview</li>
+              <li><strong>NO phones, books, notes, or reference materials</strong> within reach</li>
+              <li><strong>NO switching tabs or exiting full-screen</strong> - instant termination</li>
+              <li><strong>NO covering your face, mouth, or ears</strong> at any time</li>
+            </ul>
+          </div>
+
+          <!-- Section 3: Interview Flow -->
+          <div class="guidelines-section">
+            <h2><span class="icon">🎯</span>Interview Flow</h2>
+            <div class="guidelines-flow">
+              <ol>
+                <li><strong>Photo Verification:</strong> You'll be asked to capture 3 photos (front, left 45°, right 45°) to verify your identity and ensure no earphones</li>
+                <li><strong>AI Verification:</strong> Our system will analyze the photos to ensure compliance (this takes 2-5 seconds)</li>
+                <li><strong>Baseline Recording:</strong> Your initial face position will be recorded for monitoring</li>
+                <li><strong>Question Delivery:</strong> The AI interviewer will read each question aloud using text-to-speech</li>
+                <li><strong>Recording Starts:</strong> After the question is read, recording begins automatically (you'll see a visual indicator)</li>
+                <li><strong>Answer the Question:</strong> Speak clearly and naturally - recording continues while you speak</li>
+                <li><strong>Silence Detection:</strong> Recording stops automatically after 10 seconds of silence</li>
+                <li><strong>Next Question:</strong> AI analyzes your answer and decides: follow-up question OR next main question</li>
+                <li><strong>Completion:</strong> After all questions, you'll receive instant performance feedback</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="guidelines-section">
+            <h2><span class="icon">🎤</span>When & How to Speak</h2>
+            <ul class="guidelines-list">
+              <li><strong>Wait for the question</strong> - The AI will read the question aloud (text-to-speech)</li>
+              <li><strong>Listen carefully</strong> - The question will also be displayed on screen</li>
+              <li><strong>Recording starts automatically</strong> - A red indicator shows when recording begins</li>
+              <li><strong>Start speaking immediately</strong> after you see the recording indicator</li>
+              <li><strong>Speak clearly and at normal pace</strong> - Pretend you're talking to a person</li>
+              <li><strong>Take natural pauses</strong> - Brief pauses are fine, but avoid long silences (>10 seconds)</li>
+              <li><strong>Recording stops automatically</strong> after 10 seconds of silence or 10 minutes max</li>
+              <li><strong>No manual controls</strong> - Everything is automated for fairness</li>
+            </ul>
+          </div>
+
+          <div class="important-note">
+            <h3>⚠️ Automated Monitoring & Violations</h3>
+            <p>
+              Our AI system continuously monitors for violations using 6 different AI models (gaze tracking, head pose, face detection, object detection, etc.).
+              Violations accumulate <strong>penalty points</strong>. When you reach <strong>20 points, the interview terminates automatically</strong>.
+              Examples: Looking away (2 pts), Head turned away (5 pts), Multiple faces detected (instant termination), Phone/earphones detected (5 pts).
+              <strong>There is NO manual review during the interview</strong> - the system is fully automated.
+            </p>
+          </div>
+
+          <div class="important-note">
+            <h3>💡 Important Reminder</h3>
+            <p>
+              This is a <strong>one-time opportunity</strong>. Once terminated, you cannot retake the interview.
+              Treat this like an in-person interview - be professional, focused, and honest.
+              The AI can detect preparation quality, not just memorized answers. <strong>Good luck!</strong>
+            </p>
+          </div>
+
+          <div class="guidelines-actions">
+            <button class="btn btn-primary btn-large" id="understood-btn">
+              ✅ I Understand - Proceed to Verification
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Capture Screen (shown after full-screen, before interview) -->
+      <div class="photo-capture-screen" id="photo-capture-screen" style="display: none;">
+        <div class="photo-capture-content">
+          <h1>📸 Identity Verification</h1>
+          <p class="photo-description">
+            For security purposes, we need to capture 3 photos to verify your identity. Make sure your ears are visible
+          </p>
+
+          <div class="photo-steps">
+            <div class="photo-step" id="step-front">
+              <div class="step-number">1</div>
+              <div class="step-info">
+                <h3>Front View</h3>
+                <p>Look directly at the camera</p>
+              </div>
+            </div>
+            <div class="photo-step" id="step-left">
+              <div class="step-number">2</div>
+              <div class="step-info">
+                <h3>Left Profile</h3>
+                <p>Turn your head 45° to the left</p>
+              </div>
+            </div>
+            <div class="photo-step" id="step-right">
+              <div class="step-number">3</div>
+              <div class="step-info">
+                <h3>Right Profile</h3>
+                <p>Turn your head 45° to the right</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-preview-container">
+            <div class="camera-preview">
+              <video id="photo-webcam-preview" autoplay playsinline muted></video>
+              <div class="camera-overlay" id="camera-overlay">
+                <div class="face-guide"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-instruction" id="photo-instruction">
+            <span class="instruction-icon">👤</span>
+            <span id="instruction-text">Position your face in the center and look directly at the camera</span>
+          </div>
+
+          <div class="photo-thumbnails" id="photo-thumbnails" style="display: none;">
+            <div class="thumbnail-box" id="thumbnail-front">
+              <span class="thumbnail-label">Front</span>
+              <img id="preview-front" alt="Front photo">
+            </div>
+            <div class="thumbnail-box" id="thumbnail-left">
+              <span class="thumbnail-label">Left</span>
+              <img id="preview-left" alt="Left photo">
+            </div>
+            <div class="thumbnail-box" id="thumbnail-right">
+              <span class="thumbnail-label">Right</span>
+              <img id="preview-right" alt="Right photo">
+            </div>
+          </div>
+
+          <div class="photo-actions">
+            <button class="btn btn-primary btn-large" id="capture-photo-btn">
+              📸 Capture Photo
+            </button>
+            <button class="btn btn-success btn-large" id="submit-photos-btn" style="display: none;">
+              ✅ Submit & Continue
+            </button>
+          </div>
+
+          <div class="photo-progress">
+            <span id="photo-progress-text">Photo 1 of 3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="interview-container" id="interview-container" style="display: none;">
+        <div class="status-bar">
+          <div class="status-left">
+            <div class="status-indicator" id="status-indicator">
+              <span class="loading-spinner"></span>
+              <span id="status-text">Loading interview...</span>
+            </div>
+            <div class="recording-indicator" id="recording-indicator">
+              <span class="pulse-dot"></span>
+              <span>Recording in progress</span>
+            </div>
+          </div>
+          <div class="timer-display" id="timer">--:--</div>
+        </div>
+
+        <div class="warning-section" id="warning-section"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+          <div class="question-panel">
+            <div class="question-header">
+              <div class="question-number" id="question-number">Question 1 of 7</div>
+              <div class="question-timer" id="question-timer">
+                ⏱️ Time remaining: <strong>3:00</strong>
+              </div>
+            </div>
+
+            <span class="question-type-badge" id="question-type">Technical</span>
+
+            <div class="question-text" id="question-text">
+              Loading question...
+            </div>
+          </div>
+
+          <!-- Webcam Panel -->
+          <div class="webcam-panel">
+            <div class="webcam-title">📹 Your Video Feed</div>
+            <div class="webcam-container">
+              <video id="webcam-preview" autoplay playsinline muted></video>
+              <canvas id="detection-canvas"></canvas>
+            </div>
+            <div class="webcam-status" id="webcam-status">
+              ✓ Camera active
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-Recording Status Section -->
+        <div class="controls-section">
+          <div class="auto-recording-status" id="auto-recording-status">
+            <div class="recording-indicator">
+              <span class="recording-dot"></span>
+              <span class="recording-text" id="recording-text">Waiting for AI to finish speaking...</span>
+            </div>
+            <div class="recording-hint" id="recording-hint">
+              Recording will start automatically after the question is read aloud
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+
+    <script>
+      // Interview session data from server
+      const SESSION_DATA = <%- JSON.stringify(sessionData) %>;
+      const USER_DATA = <%- JSON.stringify(user) %>;
+    </script>
+
+    <script src="/js/fullscreen-lockdown.js"></script>
+
+    <script src="/js/audio-recorder.js"></script>
+
+    <script src="/js/photo-capture.js"></script>
+
+    <!-- MediaPipe Face Detection (ONLY for baseline capture - runs once) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.3/face_detection.js?v=2" crossorigin="anonymous"></script>
+
+    <!-- MediaPipe Face Mesh for gaze tracking (non-SIMD, more reliable) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+
+    <!-- TENSORFLOW.JS & MODELS  -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.2.0/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@1.0.2/dist/face-landmarks-detection.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.0.0/dist/pose-detection.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.0/dist/hand-pose-detection.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+    <script src="/js/detectors/face-mesh-detector.js"></script>
+
+    <script src="/js/detectors/pose-detector.js"></script>
+
+    <script src="/js/detectors/head-pose-detector.js"></script>
+
+    <script src="/js/detectors/hand-detector.js"></script>
+
+    <script src="/js/detectors/object-detector.js"></script>
+
+    <script src="/js/detectors/multi-face-detector.js"></script>
+
+    <script src="/js/violation-monitor.js"></script>
+
+    <script src="/js/baseline-recorder.js"></script>
+
+    <script src="/js/interview-session.js"></script>
+  </body>
+</html>

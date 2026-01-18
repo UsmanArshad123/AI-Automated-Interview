@@ -1,0 +1,63 @@
+/* Styles for interview-signup.ejs */
+
+.interview-info {
+  background: #e8f4fd;
+  border: 1px solid #007bff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.position-title {
+  color: #007bff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.company-info {
+  color: #495057;
+  margin-bottom: 15px;
+}
+
+.welcome-message {
+  background: #d4edda;
+  border: 1px solid #28a745;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 20px;
+  color: #155724;
+}
+
+.signup-container {
+  max-width: 500px;
+}
+
+.prefilled-info {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  color: #856404;
+}
+
+.login-link-container {
+  text-align: center;
+  margin-top: 15px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.login-link {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.signup-footer p {
+  color: #666;
+  font-size: 0.9rem;
+  text-align: center;
+}

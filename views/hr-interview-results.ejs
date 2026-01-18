@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Results - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/hr-dashboard.css" />
+    <link rel="stylesheet" href="/styles/hr-interview-results.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <h1 class="section-title">Interview Results - <%= positionTitle %></h1>
+      <p class="test-subtitle">Test: <%= testTitle %></p>
+
+      <!-- Statistics Summary -->
+      <div class="stats-summary">
+        <div class="stat-card">
+          <h3>Total Interviews</h3>
+          <div class="stat-value"><%= totalInterviews %></div>
+        </div>
+      </div>
+
+      <!-- Sort and Search Options -->
+      <div class="filter-buttons sort-filter-container">
+        <div>
+          <label for="sortSelect" class="sort-label">Sort by Score:</label>
+          <select id="sortSelect" onchange="sortResults(this.value)" class="sort-select">
+            <option value="desc" <%= sortOrder === 'desc' ? 'selected' : '' %>>Highest to Lowest</option>
+            <option value="asc" <%= sortOrder === 'asc' ? 'selected' : '' %>>Lowest to Highest</option>
+          </select>
+        </div>
+
+        <div class="search-container">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name..."
+            value="<%= searchQuery || '' %>"
+            class="search-input"
+            onkeypress="if(event.key === 'Enter') searchCandidates()"
+          />
+          <button onclick="searchCandidates()" class="search-btn">
+            🔍 Search
+          </button>
+          <% if (searchQuery) { %>
+          <button onclick="clearSearch()" class="clear-search-btn">
+            ✕ Clear
+          </button>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <% if (interviews && interviews.length > 0) { %>
+      <table class="interview-table">
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Position</th>
+            <th>Score</th>
+            <th>Recommendation</th>
+            <th>Integrity</th>
+            <th>Completed Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% interviews.forEach(interview => {
+            const candidate = interview.userId || {};
+            const position = interview.positionId || {};
+
+            let recClass = '';
+            let recText = '';
+            if (interview.aiSummary && interview.aiSummary.recommendation) {
+              switch(interview.aiSummary.recommendation) {
+                case 'strongly_recommend':
+                  recClass = 'rec-strongly-recommend';
+                  recText = 'Strongly Recommend';
+                  break;
+                case 'recommend':
+                  recClass = 'rec-recommend';
+                  recText = 'Recommend';
+                  break;
+                case 'consider':
+                  recClass = 'rec-consider';
+                  recText = 'Consider';
+                  break;
+                case 'do_not_recommend':
+                  recClass = 'rec-do-not-recommend';
+                  recText = 'Do Not Recommend';
+                  break;
+              }
+            }
+
+          %>
+          <tr>
+            <td>
+              <strong><%= candidate.name || 'N/A' %></strong><br/>
+              <small class="candidate-email"><%= candidate.email || '' %></small>
+            </td>
+            <td><%= position.title || 'N/A' %></td>
+            <td>
+              <div class="score-display"><%= interview.overallScore || 0 %>/100</div>
+            </td>
+            <td>
+              <span class="recommendation-badge <%= recClass %>">
+                <%= recText || 'N/A' %>
+              </span>
+            </td>
+            <td>
+              <div class="<%= interview.integrityScore >= 95 ? 'integrity-excellent' : interview.integrityScore >= 85 ? 'integrity-good' : interview.integrityScore >= 70 ? 'integrity-fair' : 'integrity-poor' %>">
+                <%= interview.integrityScore || 100 %>/100
+              </div>
+            </td>
+            <td>
+              <%= interview.completedAt ? new Date(interview.completedAt).toLocaleString() : (interview.terminatedAt ? new Date(interview.terminatedAt).toLocaleString() : 'N/A') %>
+            </td>
+            <td>
+              <div class="actions-container">
+                <a href="/admin/interview-detail/<%= interview.sessionId %>" class="view-details-btn">
+                  View Details
+                </a>
+                <a href="/admin/download-cv/<%= candidate.email %>" class="download-cv-btn">
+                  Download CV
+                </a>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <% } else { %>
+      <div class="no-results">
+        <h3>📭 No Interviews Found</h3>
+        <p>No completed interviews match the current filter.</p>
+      </div>
+      <% } %>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+
+    <script>
+      function sortResults(order) {
+        // Get current testId and search query from URL
+        const pathParts = window.location.pathname.split('/');
+        const testId = pathParts[pathParts.length - 1];
+        const urlParams = new URLSearchParams(window.location.search);
+        const search = urlParams.get('search') || '';
+
+        let url = '/test-results/' + testId + '?sort=' + order;
+        if (search) {
+          url += '&search=' + encodeURIComponent(search);
+        }
+        window.location.href = url;
+      }
+
+      function searchCandidates() {
+        const searchInput = document.getElementById('searchInput');
+        const searchQuery = searchInput.value.trim();
+
+        // Get current testId and sort order from URL
+        const pathParts = window.location.pathname.split('/');
+        const testId = pathParts[pathParts.length - 1];
+        const urlParams = new URLSearchParams(window.location.search);
+        const sort = urlParams.get('sort') || 'desc';
+
+        let url = '/test-results/' + testId + '?sort=' + sort;
+        if (searchQuery) {
+          url += '&search=' + encodeURIComponent(searchQuery);
+        }
+        window.location.href = url;
+      }
+
+      function clearSearch() {
+        // Get current testId and sort order from URL
+        const pathParts = window.location.pathname.split('/');
+        const testId = pathParts[pathParts.length - 1];
+        const urlParams = new URLSearchParams(window.location.search);
+        const sort = urlParams.get('sort') || 'desc';
+
+        window.location.href = '/test-results/' + testId + '?sort=' + sort;
+      }
+    </script>
+  </body>
+</html>

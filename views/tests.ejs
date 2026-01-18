@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Interviews - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/tests.css" />
+    <style>
+      .interview-status {
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+      }
+      .status-completed {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .status-expired {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .position-details {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 5px;
+      }
+      .company-name {
+        font-weight: 600;
+        color: #007bff;
+      }
+      .no-interviews {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+      }
+      .welcome-section {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <h1>👋 Welcome, <%= user.name %>!</h1>
+        <p>
+          Here are your interview opportunities. Click "Start Interview" when
+          you're ready to begin.
+        </p>
+      </div>
+
+      <!-- Pending Interviews Section -->
+      <section>
+        <h2 class="section-title">📝 Pending Interviews</h2>
+
+        <% if (pendingInterviews && pendingInterviews.length > 0) { %>
+        <table class="interview-table">
+          <thead>
+            <tr>
+              <th>Company & Position</th>
+              <th>Job Details</th>
+              <th>Application Status</th>
+              <th>Interview Link Expires</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% pendingInterviews.forEach(interview => { %>
+            <tr>
+              <td>
+                <div class="company-name">
+                  <%= interview.positionId.title %>
+                </div>
+                <div class="position-details">
+                  📍 <%= interview.positionId.location %><br />
+                  💼 <%= interview.positionId.jobType %>
+                </div>
+              </td>
+              <td>
+                <div>
+                  ⏰ <%= interview.positionId.experienceRequired %> years
+                  experience
+                </div>
+                <div class="position-details">
+                  Deadline: <%= new
+                  Date(interview.positionId.applicationDeadline).toLocaleDateString()
+                  %>
+                </div>
+              </td>
+              <td>
+                <span class="interview-status status-pending">
+                  ⏳ Ready to Start
+                </span>
+              </td>
+              <td>
+                <%= new Date(interview.linkExpiration).toLocaleDateString() %>
+                <div class="position-details">
+                  (<%= Math.ceil((new Date(interview.linkExpiration) - new
+                  Date()) / (1000 * 60 * 60 * 24)) %> days left)
+                </div>
+              </td>
+              <td>
+                <form action="/start-interview" method="POST">
+                  <input
+                    type="hidden"
+                    name="approvedCandidateId"
+                    value="<%= interview._id %>"
+                  />
+                  <input
+                    type="hidden"
+                    name="positionId"
+                    value="<%= interview.positionId._id %>"
+                  />
+                  <button type="submit" class="start-btn">
+                    🚀 Start Interview
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+        <% } else { %>
+        <div class="no-interviews">
+          <h3>📭 No Pending Interviews</h3>
+          <p>You don't have any pending interviews at the moment.</p>
+          <p>Check back later or contact HR if you believe this is an error.</p>
+        </div>
+        <% } %>
+      </section>
+
+      <!-- Completed Interviews Section -->
+      <section>
+        <h2 class="section-title">✅ Completed Interviews</h2>
+
+        <% if (completedInterviews && completedInterviews.length > 0) { %>
+        <table class="interview-table">
+          <thead>
+            <tr>
+              <th>Company & Position</th>
+              <th>Job Details</th>
+              <th>Completion Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% completedInterviews.forEach(interview => { %>
+            <tr>
+              <td>
+                <div class="company-name">
+                  <%= interview.positionId.title %>
+                </div>
+                <div class="position-details">
+                  📍 <%= interview.positionId.location %><br />
+                  💼 <%= interview.positionId.jobType %>
+                </div>
+              </td>
+              <td>
+                <div>
+                  ⏰ <%= interview.positionId.experienceRequired %> years
+                  experience
+                </div>
+                <div class="position-details">
+                  Applied: <%= new
+                  Date(interview.createdAt).toLocaleDateString() %>
+                </div>
+              </td>
+              <td>
+                <%= new Date(interview.testCompletedAt).toLocaleDateString() %>
+              </td>
+              <td>
+                <span class="interview-status status-completed">
+                  ✅ Completed
+                </span>
+              </td>
+              <td>
+                <form action="/view-results" method="POST">
+                  <input
+                    type="hidden"
+                    name="approvedCandidateId"
+                    value="<%= interview._id %>"
+                  />
+                  <button
+                    type="submit"
+                    class="start-btn"
+                    style="background-color: #28a745"
+                  >
+                    📊 View Results
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+        <% } else { %>
+        <div class="no-interviews">
+          <h3>📝 No Completed Interviews</h3>
+          <p>You haven't completed any interviews yet.</p>
+          <p>Complete your pending interviews to see results here.</p>
+        </div>
+        <% } %>
+      </section>
+
+      <!-- Expired/Inactive Interviews Section -->
+      <% if (expiredInterviews && expiredInterviews.length > 0) { %>
+      <section>
+        <h2 class="section-title">⏰ Expired Interviews</h2>
+
+        <table class="interview-table">
+          <thead>
+            <tr>
+              <th>Company & Position</th>
+              <th>Job Details</th>
+              <th>Expired Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% expiredInterviews.forEach(interview => { %>
+            <tr style="opacity: 0.7">
+              <td>
+                <div class="company-name">
+                  <%= interview.positionId.title %>
+                </div>
+                <div class="position-details">
+                  📍 <%= interview.positionId.location %><br />
+                  💼 <%= interview.positionId.jobType %>
+                </div>
+              </td>
+              <td>
+                <div>
+                  ⏰ <%= interview.positionId.experienceRequired %> years
+                  experience
+                </div>
+              </td>
+              <td>
+                <%= new Date(interview.linkExpiration).toLocaleDateString() %>
+              </td>
+              <td>
+                <span class="interview-status status-expired">
+                  ❌ Expired
+                </span>
+              </td>
+              <td>
+                <button
+                  class="start-btn"
+                  disabled
+                  style="background-color: #ccc; cursor: not-allowed"
+                >
+                  Contact HR
+                </button>
+              </td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </section>
+      <% } %>
+
+      <!-- Help Section -->
+      <section style="margin-top: 40px">
+        <div class="welcome-section">
+          <h3>❓ Need Help?</h3>
+          <p>
+            <strong>Before starting:</strong> Make sure you have a stable
+            internet connection and a quiet environment.<br />
+            <strong>Technical issues?</strong> Contact the HR department of the
+            respective company.<br />
+            <strong>Interview tips:</strong> Be honest, take your time, and read
+            questions carefully.
+          </p>
+        </div>
+      </section>
+    </main>
+    <%- include('./includes/footer.ejs') %>
+  </body>
+</html>

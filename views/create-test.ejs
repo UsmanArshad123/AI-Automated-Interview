@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Interview Test - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/cv-upload.css" />
+    <style>
+      .questions-container {
+        margin-top: 30px;
+      }
+      .question-card {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        position: relative;
+      }
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      .question-number {
+        background: #007bff;
+        color: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 15px;
+      }
+      .remove-question {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      .question-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        align-items: end;
+      }
+      .question-row select,
+      .question-row input {
+        flex: 1;
+      }
+      .add-question-btn {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-bottom: 20px;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+      .add-question-btn:hover {
+        background: #218838;
+      }
+      .test-config {
+        background: #e8f4fd;
+        border: 1px solid #007bff;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+      }
+      .test-config h3 {
+        color: #007bff;
+        margin-bottom: 20px;
+      }
+      .sample-info {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        border-radius: 4px;
+        padding: 15px;
+        margin-bottom: 20px;
+        color: #155724;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <h1 class="section-title">Create Interview Test</h1>
+
+      <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+
+      <div class="company-section">
+        <h2 class="company-name"><%= companyName %></h2>
+
+        <!-- Position Information -->
+        <div class="position-info">
+          <h3>📝 <%= position.title %></h3>
+          <p><strong>Location:</strong> <%= position.location %></p>
+          <p><strong>Job Type:</strong> <%= position.jobType %></p>
+          <p>
+            <strong>Experience Required:</strong> <%=
+            position.experienceRequired %> years
+          </p>
+        </div>
+
+        <form
+          action="/create-test/<%= position._id %>"
+          method="POST"
+          class="upload-form"
+          id="testForm"
+        >
+          <!-- Test Configuration -->
+          <div class="test-config">
+            <h3>⚙️ Test Configuration</h3>
+
+            <div class="form-group">
+              <label for="title">Test Title *</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                required
+                placeholder="e.g., Senior Developer Technical Interview"
+                value="<%= position.title %> Interview"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Test Description</label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Brief description of what this test evaluates..."
+                rows="3"
+                style="width: 100%; resize: none;"
+              >
+This spoken interview evaluates technical knowledge, communication skills, and experience relevant to the <%= position.title %> role.</textarea
+              >
+            </div>
+
+          </div>
+
+          <!-- Sample Questions Info -->
+          <div class="sample-info">
+            <strong>💡 Tip:</strong> We've pre-filled some sample questions for
+            software engineering roles. You can edit, remove, or add your own
+            questions below.
+          </div>
+
+          <!-- Questions Section -->
+          <div class="questions-container">
+            <h3>❓ Interview Questions</h3>
+            <p style="color: #666; margin-bottom: 20px">
+              Create spoken interview questions. Candidates will answer these
+              verbally and AI will evaluate their responses.
+            </p>
+
+            <button
+              type="button"
+              class="add-question-btn"
+              onclick="addQuestion()"
+            >
+              ➕ Add New Question
+            </button>
+
+            <div id="questionsContainer">
+              <!-- Questions will be added here dynamically -->
+            </div>
+          </div>
+
+          <button type="submit" class="upload-btn">
+            📝 Create Interview Test
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+
+    <script>
+      let questionCount = 0;
+
+      // Add a new question
+      function addQuestion(questionData = null) {
+        questionCount++;
+
+        const questionHtml = `
+          <div class="question-card" id="question-${questionCount}">
+            <div class="question-header">
+              <div style="display: flex; align-items: center;">
+                <div class="question-number">${questionCount}</div>
+                <h4 style="margin: 0;">Question ${questionCount}</h4>
+              </div>
+              <button type="button" class="remove-question" onclick="removeQuestion(${questionCount})">
+                🗑️ Remove
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label>Question Text *</label>
+              <textarea
+                name="questions[${questionCount - 1}][questionText]"
+                required
+                placeholder="Enter your interview question here..."
+                rows="4"
+                style="min-height: 120px; width: 100%; resize: none;"
+              >${questionData ? questionData.text : ""}</textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Question Type</label>
+              <select name="questions[${questionCount - 1}][questionType]">
+                <option value="technical" ${
+                  questionData && questionData.type === "technical"
+                    ? "selected"
+                    : ""
+                }>Technical</option>
+                <option value="behavioral" ${
+                  questionData && questionData.type === "behavioral"
+                    ? "selected"
+                    : ""
+                }>Behavioral</option>
+                <option value="experience" ${
+                  questionData && questionData.type === "experience"
+                    ? "selected"
+                    : ""
+                }>Experience</option>
+              </select>
+            </div>
+          </div>
+        `;
+
+        document
+          .getElementById("questionsContainer")
+          .insertAdjacentHTML("beforeend", questionHtml);
+        updateQuestionNumbers();
+      }
+
+      // Remove a question
+      function removeQuestion(id) {
+        const questionCard = document.getElementById(`question-${id}`);
+        if (questionCard) {
+          questionCard.remove();
+          updateQuestionNumbers();
+        }
+      }
+
+      // Update question numbers after adding/removing
+      function updateQuestionNumbers() {
+        const questionCards = document.querySelectorAll(".question-card");
+        questionCards.forEach((card, index) => {
+          const questionNumber = card.querySelector(".question-number");
+          const questionTitle = card.querySelector("h4");
+
+          if (questionNumber) questionNumber.textContent = index + 1;
+          if (questionTitle)
+            questionTitle.textContent = `Question ${index + 1}`;
+
+          // Update form field names
+          const inputs = card.querySelectorAll("input, textarea, select");
+          inputs.forEach((input) => {
+            if (input.name && input.name.includes("questions[")) {
+              input.name = input.name.replace(
+                /questions\[\d+\]/,
+                `questions[${index}]`
+              );
+            }
+          });
+        });
+      }
+
+      // Form validation
+      document
+        .getElementById("testForm")
+        .addEventListener("submit", function (e) {
+          const questionCards = document.querySelectorAll(".question-card");
+
+          console.log(`🔍 Form submission debug:`);
+          console.log(`   Question cards found: ${questionCards.length}`);
+
+          if (questionCards.length === 0) {
+            e.preventDefault();
+            alert("Please add at least one question to the test.");
+            return false;
+          }
+
+          // Check if all questions have text and log form data
+          let hasEmptyQuestions = false;
+          let formData = {};
+          
+          questionCards.forEach((card, index) => {
+            const textarea = card.querySelector(
+              'textarea[name*="questionText"]'
+            );
+            const questionType = card.querySelector('select[name*="questionType"]');
+
+            console.log(`   Question ${index + 1}:`);
+            console.log(`     Text: ${textarea.value.substring(0, 50)}...`);
+            console.log(`     Type: ${questionType.value}`);
+            
+            if (!textarea.value.trim()) {
+              hasEmptyQuestions = true;
+            }
+          });
+
+          if (hasEmptyQuestions) {
+            e.preventDefault();
+            alert("Please fill in all question texts.");
+            return false;
+          }
+
+          console.log("✅ Form validation passed, submitting test...");
+        });
+
+      // Add sample questions when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("🚀 Initializing test creation page...");
+
+        // Sample questions for software engineering
+        const sampleQuestions = [
+          {
+            text: "Explain the difference between SQL and NoSQL databases. When would you use each type?",
+            type: "technical",
+          },
+          {
+            text: "Describe a challenging technical project you worked on. What obstacles did you face and how did you overcome them?",
+            type: "experience",
+          },
+          {
+            text: "How would you optimize a slow-loading web application? Walk me through your approach.",
+            type: "technical",
+          },
+          {
+            text: "Tell me about a time when you had to work with a difficult team member. How did you handle the situation?",
+            type: "behavioral",
+          },
+          {
+            text: "Explain the concept of RESTful APIs. What are the key principles and HTTP methods?",
+            type: "technical",
+          },
+        ];
+
+        console.log(`📝 Adding ${sampleQuestions.length} sample questions...`);
+
+        // Add sample questions immediately (no delays)
+        sampleQuestions.forEach((sample, index) => {
+          addQuestion(sample);
+          console.log(
+            `   ✅ Added question ${index + 1}: ${sample.text.substring(
+              0,
+              50
+            )}...`
+          );
+        });
+
+        console.log("✅ Sample questions added successfully!");
+      });
+    </script>
+  </body>
+</html>

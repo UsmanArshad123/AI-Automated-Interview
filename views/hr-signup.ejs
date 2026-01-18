@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/login.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <% if (error) { %>
+      <div class="user-message user-message--error"><%= error %></div>
+      <% } %>
+      <div class="signup-container">
+        <h2 class="signup-heading">Create an HR Account</h2>
+
+        <form action="/admin-signup" method="POST" class="signup-form">
+          <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            value="<%= oldInput.name %>"
+            required
+          />
+
+          <input
+            type="text"
+            name="email"
+            placeholder="Email Address"
+            value="<%= oldInput.email %>"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            required
+          />
+
+          <button type="submit">Sign Up</button>
+
+          <a href="/admin-login" class="login-btn"
+            >Already have an account? Login</a
+          >
+        </form>
+
+        <div class="signup-footer">
+          <a href="/contact">Contact Us!</a>
+          <a href="/terms">Terms of service</a>
+          <a href="/about">About us</a>
+        </div>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+  </body>
+</html>

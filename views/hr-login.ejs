@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Start Interview - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/login.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <% if (error) { %>
+      <div class="user-message user-message--error"><%= error %></div>
+      <% } %>
+      <div class="login-container">
+        <h2 class="login-heading">Welcome to HireSmart</h2>
+
+        <form action="/admin-login" method="POST" class="login-form">
+          <input
+            type="text"
+            name="email"
+            placeholder="Email or Username"
+            value="<%= oldInput.email %>"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value="<%= oldInput.password %>"
+            required
+          />
+
+          <a href="/forgot-password" class="forgot-password"
+            >Forgot Password?</a
+          >
+
+          <button type="submit">Login</button>
+
+          <a href="/admin-signup" class="signup-btn">Sign Up</a>
+        </form>
+
+        <div class="login-footer">
+          <a href="/contact">Contact Us!</a>
+          <a href="/terms">Terms of service</a>
+          <a href="/about">About us</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

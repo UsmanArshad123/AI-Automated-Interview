@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload CVs - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/cv-upload.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <h1 class="section-title">Upload CVs</h1>
+
+      <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+
+      <!-- Company Information Section -->
+      <div class="company-section">
+        <h2 class="company-name"><%= companyName %></h2>
+
+        <!-- Position Information -->
+        <div class="position-info">
+          <h3><%= position.title %></h3>
+          <p><strong>Location:</strong> <%= position.location %></p>
+          <p><strong>Job Type:</strong> <%= position.jobType %></p>
+          <p>
+            <strong>Experience Required:</strong> <%=
+            position.experienceRequired %> years
+          </p>
+          <p>
+            <strong>Application Deadline:</strong> <%= new
+            Date(position.applicationDeadline).toLocaleDateString() %>
+          </p>
+        </div>
+
+        <!-- Upload Form -->
+        <form
+          action="/upload-cvs/<%= position._id %>"
+          method="POST"
+          enctype="multipart/form-data"
+          class="upload-form"
+        >
+          <!-- File Upload Area -->
+          <div class="form-group">
+            <label for="cvFiles">Select CV Files to Upload</label>
+            <input
+              type="file"
+              id="cvFiles"
+              name="cvFiles"
+              multiple
+              accept=".pdf,.doc,.docx"
+              required
+              class="file-input"
+            />
+            <div class="upload-hint">
+              Supported formats: PDF, DOC, DOCX (Max 5MB each, up to 50 files)
+            </div>
+          </div>
+
+          <!-- Upload Button -->
+          <button type="submit" class="upload-btn">Upload CVs</button>
+        </form>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+  </body>
+</html>

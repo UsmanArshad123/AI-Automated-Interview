@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Login - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/login.css" />
+    <link rel="stylesheet" href="/styles/interview-login.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <% if (error) { %>
+      <div class="user-message user-message--error"><%= error %></div>
+      <% } %>
+
+      <div class="login-container">
+        <!-- Interview Information -->
+        <div class="interview-info">
+          <div class="position-title">📝 <%= position.title %></div>
+          <div class="company-info">
+            📍 <%= position.location %> • 💼 <%= position.jobType %><br />
+            ⏰ Experience Required: <%= position.experienceRequired %> years
+          </div>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="welcome-message">
+          <strong>👋 Welcome back!</strong><br />
+          We detected you already have an account. Please login to continue with
+          your interview process.
+        </div>
+
+        <h2 class="login-heading">Login to Your Account</h2>
+
+        <form
+          action="/interview-login/<%= token %>"
+          method="POST"
+          class="login-form"
+        >
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value="<%= oldInput.email %>"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value="<%= oldInput.password %>"
+            required
+          />
+
+          <button type="submit">Login & Continue to Interview</button>
+
+          <div class="signup-link-container">
+            Don't have an account?
+            <a href="/interview-signup/<%= token %>" class="signup-link">
+              Create one here
+            </a>
+          </div>
+        </form>
+
+        <div class="login-footer">
+          <p class="login-footer-text">
+            🔒 Secure interview portal • 📧 Having trouble? Contact HR
+            department
+          </p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+/* About Us Section */
+.about-us {
+  background-color: #f4f7fc;
+  padding: 40px 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 40px auto;
+  line-height: 1.6;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #4a90e2;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.about-us p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.about-us p:last-child {
+  margin-bottom: 0;
+}

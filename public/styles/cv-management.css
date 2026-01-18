@@ -1,0 +1,217 @@
+.company-section {
+  margin-bottom: 60px;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  overflow-x: auto;
+}
+
+.company-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4a90e2;
+  margin-bottom: 25px;
+  padding-left: 12px;
+  border-left: 5px solid #4a90e2;
+  text-align: center;
+}
+
+.position-info {
+  background-color: #f9fafe;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border-left: 4px solid #50e3c2;
+}
+
+.position-info h3 {
+  color: #4a90e2;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.position-info p {
+  margin: 5px 0;
+  color: #666;
+}
+
+.dashboard-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.dashboard-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px 40px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  min-width: 220px;
+  flex: 1 1 220px;
+  transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  background-color: #f0f8ff;
+}
+
+.dashboard-card h3 {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #4a90e2;
+}
+
+.interview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #fefefe;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  table-layout: fixed;
+}
+
+.interview-table th,
+.interview-table td {
+  padding: 12px 8px;
+  font-size: 0.9rem;
+  color: #333;
+  text-align: center;
+  border-bottom: 1px solid #eaeaea;
+  word-wrap: break-word;
+}
+
+.interview-table th {
+  background-color: #4a90e2;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.interview-table tbody tr:nth-child(even) {
+  background-color: #f9fafe;
+}
+
+.interview-table tbody tr:hover {
+  background-color: #e0f1ff;
+  transition: background-color 0.3s ease;
+}
+
+.position-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.view-results-btn {
+  background-color: #4a90e2;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.view-results-btn:hover {
+  background-color: #357abd;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.create-position-btn {
+  background: linear-gradient(135deg, #4a90e2, #50e3c2);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin-top: 20px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.create-position-btn:hover {
+  transform: translateY(-2px);
+}
+
+.no-positions {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.back-btn {
+  background-color: #6c757d;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Status Badge Styles */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: #f39c12;
+}
+
+.status-approved {
+  background-color: #2ecc71;
+}
+
+.status-rejected {
+  background-color: #e74c3c;
+}

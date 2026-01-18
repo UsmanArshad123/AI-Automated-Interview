@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Results - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/tests.css" />
+    <link rel="stylesheet" href="/styles/interview-results.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <div class="results-container">
+        <div class="results-header">
+          <h1 class="position-title"><%= positionTitle %></h1>
+          <p class="completion-date">
+            Interview Completed: <%= new Date(userTest.completedAt || userTest.terminatedAt).toLocaleString() %>
+          </p>
+        </div>
+
+        <% if (userTest.status === 'terminated') { %>
+        <div class="terminated-banner">
+          Interview Terminated: <%= userTest.terminationReason || 'Critical violation detected' %>
+        </div>
+        <% } %>
+
+        <div class="score-section">
+          <h2>Your Interview Score</h2>
+          <div class="overall-score"><%= userTest.overallScore %>/100</div>
+
+          <%
+            let recommendationClass = '';
+            let recommendationText = '';
+            let recommendationIcon = '';
+
+            if (userTest.aiSummary && userTest.aiSummary.recommendation) {
+              switch(userTest.aiSummary.recommendation) {
+                case 'strongly_recommend':
+                  recommendationClass = 'strongly-recommend';
+                  recommendationText = 'Strongly Recommend';
+                  recommendationIcon = '✅';
+                  break;
+                case 'recommend':
+                  recommendationClass = 'recommend';
+                  recommendationText = 'Recommend';
+                  recommendationIcon = '🟢';
+                  break;
+                case 'consider':
+                  recommendationClass = 'consider';
+                  recommendationText = 'Consider';
+                  recommendationIcon = '🟡';
+                  break;
+                case 'do_not_recommend':
+                  recommendationClass = 'do-not-recommend';
+                  recommendationText = 'Do Not Recommend';
+                  recommendationIcon = '❌';
+                  break;
+                default:
+                  recommendationClass = 'consider';
+                  recommendationText = 'Under Review';
+                  recommendationIcon = '🟡';
+              }
+            }
+
+            let integrityClass = '';
+            if (userTest.integrityScore >= 95) {
+              integrityClass = 'integrity-excellent';
+            } else if (userTest.integrityScore >= 85) {
+              integrityClass = 'integrity-good';
+            } else if (userTest.integrityScore >= 70) {
+              integrityClass = 'integrity-fair';
+            } else {
+              integrityClass = 'integrity-poor';
+            }
+          %>
+
+          <div class="recommendation <%= recommendationClass %>">
+            <%= recommendationIcon %> <%= recommendationText %>
+          </div>
+
+          <div class="integrity-badge <%= integrityClass %>">
+            Integrity Score: <%= userTest.integrityScore || 100 %>/100
+          </div>
+        </div>
+
+        <% if (userTest.aiSummary && userTest.aiSummary.strengths && userTest.aiSummary.strengths.length > 0) { %>
+        <div class="analysis-section">
+          <h2 class="section-title">✅ Your Strengths</h2>
+          <ul class="strengths-list">
+            <% userTest.aiSummary.strengths.forEach(strength => { %>
+            <li><%= strength %></li>
+            <% }); %>
+          </ul>
+        </div>
+        <% } %>
+
+        <% if (userTest.aiSummary && userTest.aiSummary.weaknesses && userTest.aiSummary.weaknesses.length > 0) { %>
+        <div class="analysis-section">
+          <h2 class="section-title">📝 Areas for Improvement</h2>
+          <ul class="weaknesses-list">
+            <% userTest.aiSummary.weaknesses.forEach(weakness => { %>
+            <li><%= weakness %></li>
+            <% }); %>
+          </ul>
+        </div>
+        <% } %>
+
+        <!-- Summary Section -->
+        <% if (userTest.aiSummary && userTest.aiSummary.detailedFeedback) { %>
+        <div class="analysis-section">
+          <h2 class="section-title">📊 Detailed Analysis</h2>
+          <p class="summary-text"><%= userTest.aiSummary.detailedFeedback %></p>
+        </div>
+        <% } %>
+
+        <!-- Violations Section -->
+        <div class="violations-section">
+          <h2 class="section-title">🔒 Interview Integrity Report</h2>
+
+          <% if (userTest.violations && userTest.violations.length > 0) { %>
+            <% userTest.violations.forEach(violation => { %>
+            <div class="violation-item <%= violation.severity %>">
+              <div class="violation-header">
+                <span class="violation-type">
+                  <%= violation.type.replace(/_/g, ' ').toUpperCase() %>
+                </span>
+                <span class="violation-severity <%= violation.severity %>">
+                  <%= violation.severity %>
+                </span>
+              </div>
+              <div><%= violation.message %></div>
+              <div class="violation-timestamp">
+                <%= new Date(violation.timestamp).toLocaleString() %>
+              </div>
+            </div>
+            <% }); %>
+          <% } else { %>
+            <div class="no-violations">
+              ✅ No violations detected. You followed all interview rules perfectly!
+            </div>
+          <% } %>
+        </div>
+
+        <!-- Next Steps Section -->
+        <div class="next-steps-section">
+          <h2 class="section-title" style="color: white; border-bottom-color: white;">
+            🚀 What Happens Next?
+          </h2>
+          <div class="next-steps-content">
+            <% if (userTest.autoApprovalStatus === 'auto_approved') { %>
+              <p><strong>Congratulations!</strong> Your exceptional performance has qualified you for the next stage.</p>
+              <p>The HR team will contact you within 3-5 business days to schedule your next interview.</p>
+            <% } else if (userTest.autoApprovalStatus === 'pending_review') { %>
+              <p>Your interview results are currently under review by the HR team.</p>
+              <p>You will receive an email notification within 5-7 business days regarding your application status.</p>
+            <% } else if (userTest.autoApprovalStatus === 'auto_rejected') { %>
+              <p>Thank you for your interest in this position.</p>
+              <p>Unfortunately, your application will not be moving forward at this time. <%= userTest.autoApprovalReason %></p>
+              <p>We encourage you to apply for other positions that match your skills and experience.</p>
+            <% } else { %>
+              <p>Your interview has been submitted successfully.</p>
+              <p>The HR team will review your performance and contact you soon.</p>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Back Button -->
+        <div style="text-align: center; margin: 30px 0;">
+          <a href="/tests" class="back-button">← Back to My Interviews</a>
+        </div>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+  </body>
+</html>

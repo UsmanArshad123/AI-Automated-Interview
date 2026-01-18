@@ -1,0 +1,95 @@
+/* Table Styling */
+.interview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.interview-table th, .interview-table td {
+  padding: 14px 20px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.interview-table th {
+  background-color: #4a90e2;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center; /* Center the table headings */
+}
+
+.interview-table td {
+  border: 1px solid #ddd;
+  text-align: center; /* Center content in the table cells */
+}
+
+.interview-table tbody tr:nth-child(even) {
+  background-color: #f9fafe;
+}
+
+.interview-table tbody tr:hover {
+  background-color: #e0f1ff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Button Styling for both Start Interview and View Results */
+.start-btn {
+  padding: 10px 20px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+  font-size: 1rem;
+  text-transform: uppercase;
+  display: inline-block;  /* Ensure the button is treated as inline */
+  margin: 0 auto;  /* Auto margin to center the button */
+}
+
+.start-btn:hover {
+  background-color: #357abd;
+  transform: translateY(-3px);
+}
+
+.start-btn:active {
+  background-color: #2a6f9b;
+  transform: translateY(2px);
+}
+
+.start-btn:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 140, 255, 0.7);
+}
+
+/* Section Styling */
+section {
+  margin-bottom: 60px;
+}
+
+/* Optional: Add spacing between sections */
+.section-title {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+}
+
+/* Table Row Hover Effect */
+.interview-table tbody tr:hover {
+  background-color: #e7f3ff;
+}
+
+/* Padding and Margin for Main Section */
+main {
+  padding: 60px 40px;
+  max-width: 1200px;
+  margin: auto;
+}

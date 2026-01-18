@@ -1,0 +1,262 @@
+/* Styles for hr-interview-results.ejs */
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 2px solid #4a90e2;
+  background: white;
+  color: #4a90e2;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  background: #f0f7ff;
+}
+
+.filter-btn.active {
+  background: #4a90e2;
+  color: white;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-auto-approved {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #28a745;
+}
+
+.status-pending-review {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.status-auto-rejected {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #dc3545;
+}
+
+.score-display {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #4a90e2;
+}
+
+.recommendation-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-left: 8px;
+}
+
+.rec-strongly-recommend {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.rec-recommend {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.rec-consider {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.rec-do-not-recommend {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.view-details-btn {
+  background: #4a90e2;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.view-details-btn:hover {
+  background: #357abd;
+}
+
+.download-cv-btn {
+  background: #28a745;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.download-cv-btn:hover {
+  background: #218838;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.stats-summary {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: 200px;
+}
+
+.stat-card h3 {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4a90e2;
+}
+
+.test-subtitle {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.sort-filter-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sort-label {
+  font-weight: 600;
+  margin-right: 10px;
+  color: #333;
+}
+
+.sort-select {
+  padding: 10px 20px;
+  border: 2px solid #4a90e2;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  background: white;
+  color: #4a90e2;
+  font-size: 1rem;
+}
+
+.search-container {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-input {
+  padding: 10px 15px;
+  border: 2px solid #4a90e2;
+  border-radius: 8px;
+  font-size: 1rem;
+  min-width: 250px;
+}
+
+.search-btn {
+  padding: 10px 20px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.search-btn:hover {
+  background: #357abd;
+}
+
+.clear-search-btn {
+  padding: 10px 20px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.clear-search-btn:hover {
+  background: #c82333;
+}
+
+.candidate-email {
+  color: #666;
+}
+
+.integrity-excellent {
+  font-weight: 600;
+  color: #28a745;
+}
+
+.integrity-good {
+  font-weight: 600;
+  color: #17a2b8;
+}
+
+.integrity-fair {
+  font-weight: 600;
+  color: #ffc107;
+}
+
+.integrity-poor {
+  font-weight: 600;
+  color: #dc3545;
+}
+
+.actions-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

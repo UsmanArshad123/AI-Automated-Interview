@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Details - <%= candidate.name %> - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/hr-dashboard.css" />
+    <link rel="stylesheet" href="/styles/hr-interview-detail.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <div class="detail-container">
+        <!-- Header Section -->
+        <div class="detail-header">
+          <div class="candidate-info">
+            <div>
+              <h1 class="candidate-name"><%= candidate.name %></h1>
+              <p class="candidate-email"><%= candidate.email %></p>
+              <p style="margin: 5px 0 0 0; opacity: 0.9;">
+                Position: <%= positionTitle %>
+              </p>
+            </div>
+            <div class="score-badge">
+              <div class="score-number"><%= interview.overallScore || 0 %></div>
+              <div class="score-label">Overall Score</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Container -->
+        <div class="tabs-container">
+          <ul class="tab-navigation">
+            <li>
+              <button class="tab-button active" onclick="openTab(event, 'summary')">
+                📊 Summary
+              </button>
+            </li>
+            <li>
+              <button class="tab-button" onclick="openTab(event, 'qa')">
+                💬 Q&A
+              </button>
+            </li>
+            <li>
+              <button class="tab-button" onclick="openTab(event, 'violations')">
+                🔒 Violations
+              </button>
+            </li>
+            <li>
+              <button class="tab-button" onclick="openTab(event, 'verification')">
+                📸 Verification
+              </button>
+            </li>
+          </ul>
+
+          <!-- Tab 1: Summary -->
+          <div id="summary" class="tab-content active">
+            <div class="summary-grid">
+              <!-- Recommendation -->
+              <div class="summary-card">
+                <h3>AI Recommendation</h3>
+                <%
+                  let recClass = '';
+                  let recText = '';
+                  if (interview.aiSummary && interview.aiSummary.recommendation) {
+                    switch(interview.aiSummary.recommendation) {
+                      case 'strongly_recommend':
+                        recClass = 'rec-strongly-recommend';
+                        recText = '✅ Strongly Recommend';
+                        break;
+                      case 'recommend':
+                        recClass = 'rec-recommend';
+                        recText = '🟢 Recommend';
+                        break;
+                      case 'consider':
+                        recClass = 'rec-consider';
+                        recText = '🟡 Consider';
+                        break;
+                      case 'do_not_recommend':
+                        recClass = 'rec-do-not-recommend';
+                        recText = '❌ Do Not Recommend';
+                        break;
+                    }
+                  }
+                %>
+                <span class="recommendation-badge <%= recClass %>"><%= recText || 'N/A' %></span>
+              </div>
+
+              <!-- Integrity Score -->
+              <div class="summary-card">
+                <h3>Integrity Score</h3>
+                <div style="font-size: 2rem; font-weight: 700; <%= interview.integrityScore >= 95 ? 'color: #28a745' : interview.integrityScore >= 85 ? 'color: #17a2b8' : interview.integrityScore >= 70 ? 'color: #ffc107' : 'color: #dc3545' %>">
+                  <%= interview.integrityScore || 100 %>/100
+                </div>
+                <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">
+                  <%= interview.violations ? interview.violations.length : 0 %> violations detected
+                </p>
+              </div>
+            </div>
+
+            <!-- Strengths -->
+            <% if (interview.aiSummary && interview.aiSummary.strengths && interview.aiSummary.strengths.length > 0) { %>
+            <div class="list-section">
+              <h4>✅ Strengths</h4>
+              <% interview.aiSummary.strengths.forEach(strength => { %>
+              <div class="strength-item"><%= strength %></div>
+              <% }); %>
+            </div>
+            <% } %>
+
+            <!-- Weaknesses -->
+            <% if (interview.aiSummary && interview.aiSummary.weaknesses && interview.aiSummary.weaknesses.length > 0) { %>
+            <div class="list-section">
+              <h4>📝 Areas for Improvement</h4>
+              <% interview.aiSummary.weaknesses.forEach(weakness => { %>
+              <div class="weakness-item"><%= weakness %></div>
+              <% }); %>
+            </div>
+            <% } %>
+
+            <!-- Detailed Feedback -->
+            <% if (interview.aiSummary && interview.aiSummary.detailedFeedback) { %>
+            <div class="list-section">
+              <h4>📊 Detailed Analysis</h4>
+              <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; line-height: 1.8; color: #555;">
+                <%= interview.aiSummary.detailedFeedback %>
+              </div>
+            </div>
+            <% } %>
+          </div>
+
+          <!-- Tab 2: Q&A -->
+          <div id="qa" class="tab-content">
+            <%
+              // Group questions by category
+              const technical = [];
+              const behavioral = [];
+              const experience = [];
+
+              if (interview.answers && interview.answers.length > 0) {
+                interview.answers.forEach(answer => {
+                  // Find the question type from the test
+                  const question = test.questions.find(q => q._id.toString() === answer.questionId.toString());
+                  const category = question ? question.questionType : 'experience';
+
+                  const answerData = {
+                    questionText: answer.questionText,
+                    transcript: answer.transcribedText
+                  };
+
+                  if (category === 'technical') {
+                    technical.push(answerData);
+                  } else if (category === 'behavioral') {
+                    behavioral.push(answerData);
+                  } else {
+                    experience.push(answerData);
+                  }
+                });
+              }
+            %>
+
+            <!-- Technical Questions -->
+            <% if (technical.length > 0) { %>
+            <div class="category-section">
+              <h3 class="category-header">💻 Technical Questions</h3>
+              <% technical.forEach(item => { %>
+              <div class="question-item">
+                <div class="question-text"><%= item.questionText %></div>
+                <div class="transcript-text">
+                  <%= item.transcript || '<span class="no-transcript">No transcript available</span>' %>
+                </div>
+              </div>
+              <% }); %>
+            </div>
+            <% } %>
+
+            <!-- Behavioral Questions -->
+            <% if (behavioral.length > 0) { %>
+            <div class="category-section">
+              <h3 class="category-header">🤝 Behavioral & Culture Fit Questions</h3>
+              <% behavioral.forEach(item => { %>
+              <div class="question-item">
+                <div class="question-text"><%= item.questionText %></div>
+                <div class="transcript-text">
+                  <%= item.transcript || '<span class="no-transcript">No transcript available</span>' %>
+                </div>
+              </div>
+              <% }); %>
+            </div>
+            <% } %>
+
+            <!-- Experience Questions -->
+            <% if (experience.length > 0) { %>
+            <div class="category-section">
+              <h3 class="category-header">⭐ Experience Questions</h3>
+              <% experience.forEach(item => { %>
+              <div class="question-item">
+                <div class="question-text"><%= item.questionText %></div>
+                <div class="transcript-text">
+                  <%= item.transcript || '<span class="no-transcript">No transcript available</span>' %>
+                </div>
+              </div>
+              <% }); %>
+            </div>
+            <% } %>
+
+            <% if (technical.length === 0 && behavioral.length === 0 && experience.length === 0) { %>
+            <div style="text-align: center; padding: 40px; color: #666;">
+              <h3>No Q&A Data Available</h3>
+              <p>Interview answers have not been recorded yet.</p>
+            </div>
+            <% } %>
+          </div>
+
+          <!-- Tab 3: Violations -->
+          <div id="violations" class="tab-content">
+            <% if (interview.violations && interview.violations.length > 0) { %>
+              <% interview.violations.forEach(violation => { %>
+              <div class="violation-item <%= violation.severity %>">
+                <div class="violation-header">
+                  <span class="violation-type">
+                    <%= violation.type.replace(/_/g, ' ').toUpperCase() %>
+                  </span>
+                  <span class="violation-severity <%= violation.severity %>">
+                    <%= violation.severity %>
+                  </span>
+                </div>
+                <div><%= violation.message %></div>
+                <div class="violation-timestamp">
+                  <%= new Date(violation.timestamp).toLocaleString() %>
+                </div>
+              </div>
+              <% }); %>
+            <% } else { %>
+              <div class="no-violations">
+                ✅ No violations detected. Candidate followed all interview rules perfectly!
+              </div>
+            <% } %>
+          </div>
+
+          <!-- Tab 4: Verification -->
+          <div id="verification" class="tab-content">
+            <div class="verification-grid">
+              <!-- Earphone Detection -->
+              <div class="verification-card">
+                <h3>Earphone Detection</h3>
+                <% if (interview.earphoneDetectionResult) { %>
+                  <div class="detection-result <%= interview.earphoneDetectionResult.detected ? 'failed' : 'passed' %>">
+                    <strong>
+                      <%= interview.earphoneDetectionResult.detected ? '❌ Earphones Detected' : '✅ No Earphones Detected' %>
+                    </strong>
+                    <p style="margin: 10px 0 0 0;">
+                      Confidence: <%= interview.earphoneDetectionResult.confidence %>%
+                    </p>
+                    <% if (interview.earphoneDetectionResult.aiAnalysis) { %>
+                    <p style="margin: 10px 0 0 0; font-size: 0.9rem;">
+                      <%= interview.earphoneDetectionResult.aiAnalysis %>
+                    </p>
+                    <% } %>
+                  </div>
+                <% } else { %>
+                  <p style="color: #666;">No earphone detection performed</p>
+                <% } %>
+              </div>
+
+              <!-- Photo Verification -->
+              <div class="verification-card">
+                <h3>Verification Photos</h3>
+                <% if (interview.verificationPhotos && (interview.verificationPhotos.frontPhoto || interview.verificationPhotos.leftPhoto || interview.verificationPhotos.rightPhoto)) { %>
+                  <div class="verification-photos-grid">
+                    <!-- Front Photo -->
+                    <div class="photo-container">
+                      <div class="photo-label">📸 Front View</div>
+                      <% if (interview.verificationPhotos.frontPhoto) { %>
+                        <img src="/<%= interview.verificationPhotos.frontPhoto.replace(/\\/g, '/') %>" alt="Front verification photo" />
+                      <% } else { %>
+                        <div class="photo-not-available">Photo Not Available</div>
+                      <% } %>
+                    </div>
+
+                    <!-- Left Photo -->
+                    <div class="photo-container">
+                      <div class="photo-label">📸 Left View</div>
+                      <% if (interview.verificationPhotos.leftPhoto) { %>
+                        <img src="/<%= interview.verificationPhotos.leftPhoto.replace(/\\/g, '/') %>" alt="Left verification photo" />
+                      <% } else { %>
+                        <div class="photo-not-available">Photo Not Available</div>
+                      <% } %>
+                    </div>
+
+                    <!-- Right Photo -->
+                    <div class="photo-container">
+                      <div class="photo-label">📸 Right View</div>
+                      <% if (interview.verificationPhotos.rightPhoto) { %>
+                        <img src="/<%= interview.verificationPhotos.rightPhoto.replace(/\\/g, '/') %>" alt="Right verification photo" />
+                      <% } else { %>
+                        <div class="photo-not-available">Photo Not Available</div>
+                      <% } %>
+                    </div>
+                  </div>
+                <% } else { %>
+                  <p style="color: #666;">No verification photos available</p>
+                <% } %>
+              </div>
+
+              <!-- Baseline Position -->
+              <div class="verification-card">
+                <h3>Baseline Position</h3>
+                <% if (interview.baselinePosition) { %>
+                  <p><strong>Face Size:</strong> <%= interview.baselinePosition.faceSize || 'N/A' %></p>
+                  <p><strong>Detection Confidence:</strong> <%= Math.round((interview.baselinePosition.detectionConfidence || 0) * 100) %>%</p>
+                  <p><strong>Recorded At:</strong> <%= new Date(interview.baselinePosition.recordedAt).toLocaleString() %></p>
+                <% } else { %>
+                  <p style="color: #666;">No baseline position recorded</p>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back Button -->
+        <a href="/view-cvs/<%= interview.positionId._id || interview.positionId %>" class="back-button">
+          ← Back to CV Management
+        </a>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+
+    <script>
+      function openTab(evt, tabName) {
+        // Hide all tab contents
+        const tabContents = document.getElementsByClassName('tab-content');
+        for (let i = 0; i < tabContents.length; i++) {
+          tabContents[i].classList.remove('active');
+        }
+
+        // Remove active class from all buttons
+        const tabButtons = document.getElementsByClassName('tab-button');
+        for (let i = 0; i < tabButtons.length; i++) {
+          tabButtons[i].classList.remove('active');
+        }
+
+        // Show the current tab and mark button as active
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Position - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/cv-upload.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <h1 class="section-title">Create New Position</h1>
+
+      <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+
+      <div class="company-section">
+        <h2 class="company-name"><%= companyName %></h2>
+
+        <form action="/create-position" method="POST" class="upload-form">
+          <div class="form-group">
+            <label for="title">Position Title *</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              required
+              placeholder="e.g. Senior Software Engineer"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              required
+              placeholder="e.g. Lahore, Pakistan"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="jobType">Job Type *</label>
+            <select id="jobType" name="jobType" required>
+              <option value="">Select Job Type</option>
+              <option value="full-time">Full Time</option>
+              <option value="part-time">Part Time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="experienceRequired"
+              >Experience Required (Years) *</label
+            >
+            <input
+              type="number"
+              id="experienceRequired"
+              name="experienceRequired"
+              required
+              min="0"
+              max="20"
+              placeholder="e.g. 3"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="applicationDeadline">Application Deadline *</label>
+            <input
+              type="date"
+              id="applicationDeadline"
+              name="applicationDeadline"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="autoApprovalThreshold">Auto-Approval Threshold (%) *</label>
+            <input
+              type="number"
+              id="autoApprovalThreshold"
+              name="autoApprovalThreshold"
+              required
+              min="0"
+              max="100"
+              value="80"
+              placeholder="80"
+            />
+            <small style="color: #666; font-size: 0.85rem; display: block; margin-top: 5px;">
+              CVs scoring at or above this percentage will be automatically approved
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="autoRejectionThreshold">Auto-Rejection Threshold (%) *</label>
+            <input
+              type="number"
+              id="autoRejectionThreshold"
+              name="autoRejectionThreshold"
+              required
+              min="0"
+              max="100"
+              value="40"
+              placeholder="40"
+            />
+            <small style="color: #666; font-size: 0.85rem; display: block; margin-top: 5px;">
+              CVs scoring at or below this percentage will be automatically rejected
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Job Description *</label>
+            <textarea
+              id="description"
+              name="description"
+              required
+              placeholder="Describe the role and responsibilities..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="requirements">Requirements *</label>
+            <textarea
+              id="requirements"
+              name="requirements"
+              required
+              placeholder="List the qualifications and skills required..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="upload-btn">Create Position</button>
+        </form>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+
+    <script>
+      document.getElementById("applicationDeadline").min = new Date()
+        .toISOString()
+        .split("T")[0];
+    </script>
+  </body>
+</html>

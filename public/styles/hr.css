@@ -1,0 +1,129 @@
+.company-section {
+  margin-bottom: 60px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.company-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4a90e2;
+  margin-bottom: 25px;
+  padding-left: 12px;
+  border-left: 5px solid #4a90e2;
+}
+
+.interview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #fefefe;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.interview-table th,
+.interview-table td {
+  padding: 16px 20px;
+  font-size: 1rem;
+  color: #333;
+  text-align: center;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.interview-table th {
+  background-color: #4a90e2;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.interview-table tbody tr:nth-child(even) {
+  background-color: #f9fafe;
+}
+
+.interview-table tbody tr:hover {
+  background-color: #e0f1ff;
+  transition: background-color 0.3s ease;
+}
+
+.view-results-btn {
+  background-color: #4a90e2;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.view-results-btn:hover {
+  background-color: #357abd;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #4a90e2;
+  background: linear-gradient(90deg, #4a90e2, #50e3c2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: #4a90e2;
+  border-radius: 4px;
+}
+
+.dashboard-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.dashboard-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px 40px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  min-width: 220px;
+  flex: 1 1 220px;
+  transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  background-color: #f0f8ff;
+}
+
+.dashboard-card h3 {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #4a90e2;
+}

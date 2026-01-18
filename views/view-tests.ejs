@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Tests - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/hr-dashboard.css" />
+    <style>
+      .test-card {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .test-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+      }
+      .test-title {
+        color: #007bff;
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin: 0;
+      }
+      .test-stats {
+        display: flex;
+        gap: 20px;
+        margin: 15px 0;
+      }
+      .stat-item {
+        text-align: center;
+        flex: 1;
+      }
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #007bff;
+        display: block;
+      }
+      .stat-label {
+        font-size: 0.9rem;
+        color: #666;
+      }
+      .test-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 15px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 4px;
+      }
+      .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .detail-item strong {
+        color: #495057;
+      }
+      .test-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        transition: background-color 0.2s;
+      }
+      .btn-primary {
+        background: #007bff;
+        color: white;
+      }
+      .btn-primary:hover {
+        background: #0056b3;
+      }
+      .btn-success {
+        background: #28a745;
+        color: white;
+      }
+      .btn-success:hover {
+        background: #218838;
+      }
+      .btn-warning {
+        background: #ffc107;
+        color: #212529;
+      }
+      .btn-warning:hover {
+        background: #e0a800;
+      }
+      .btn-danger {
+        background: #dc3545;
+        color: white;
+      }
+      .btn-danger:hover {
+        background: #c82333;
+      }
+      .create-test-section {
+        background: #e8f5e8;
+        border: 1px solid #28a745;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      .no-tests {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 2px dashed #dee2e6;
+      }
+      .question-preview {
+        background: #f1f3f4;
+        border-left: 4px solid #007bff;
+        padding: 10px 15px;
+        margin: 10px 0;
+        border-radius: 0 4px 4px 0;
+      }
+      .question-preview small {
+        color: #666;
+        display: block;
+        margin-top: 5px;
+      }
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+      .status-active {
+        background: #d4edda;
+        color: #155724;
+      }
+      .status-inactive {
+        background: #f8d7da;
+        color: #721c24;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <h1 class="section-title">Manage Interview Tests</h1>
+
+      <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+
+      <div class="company-section">
+        <h2 class="company-name"><%= companyName %></h2>
+
+        <!-- Position Information -->
+        <div class="position-info">
+          <h3>📝 <%= position.title %></h3>
+          <p><strong>Location:</strong> <%= position.location %></p>
+          <p><strong>Job Type:</strong> <%= position.jobType %></p>
+          <p>
+            <strong>Experience Required:</strong> <%=
+            position.experienceRequired %> years
+          </p>
+        </div>
+
+        <!-- Single Test Display (ONE TEST POLICY) -->
+        <% if (test) { %>
+        <h3>📋 Interview Test</h3>
+
+        <div class="test-card">
+          <!-- Test Header -->
+          <div class="test-header">
+            <div>
+              <h4 class="test-title"><%= test.title %></h4>
+              <span
+                class="status-badge <%= test.isActive ? 'status-active' : 'status-inactive' %>"
+              >
+                <%= test.isActive ? '🟢 Active' : '🔴 Inactive' %>
+              </span>
+            </div>
+            <div style="color: #666; font-size: 0.9rem">
+              Created: <%= new Date(test.createdAt).toLocaleDateString() %>
+            </div>
+          </div>
+
+          <!-- Test Statistics -->
+          <div class="test-stats">
+            <div class="stat-item">
+              <span class="stat-value"><%= questionsCount %></span>
+              <span class="stat-label">Questions</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value"><%= totalAttempts %></span>
+              <span class="stat-label">Total Attempts</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value"><%= completedAttempts %></span>
+              <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value"><%= inProgressAttempts %></span>
+              <span class="stat-label">In Progress</span>
+            </div>
+          </div>
+
+          <!-- Test Details -->
+          <div class="test-details">
+            <div class="detail-item">
+              <span>📝</span>
+              <strong>Description:</strong>
+              <span
+                ><%= test.description || 'No description provided' %></span
+              >
+            </div>
+          </div>
+
+          <!-- Sample Questions Preview -->
+          <% if (test.questions && test.questions.length > 0) { %>
+          <div style="margin: 15px 0">
+            <strong>📋 Question Preview:</strong>
+            <div class="question-preview">
+              <strong>Q1:</strong> <%=
+              test.questions[0].questionText.substring(0, 100) %><%=
+              test.questions[0].questionText.length > 100 ? '...' : '' %>
+              <small>
+                Type: <%= test.questions[0].questionType %>
+              </small>
+            </div>
+            <% if (test.questions.length > 1) { %>
+            <small style="color: #666"
+              >+ <%= test.questions.length - 1 %> more questions...</small
+            >
+            <% } %>
+          </div>
+          <% } %>
+
+          <!-- Test Actions -->
+          <div class="test-actions">
+            <a href="/edit-test/<%= test._id %>" class="btn btn-primary">
+              ✏️ Edit Test
+            </a>
+
+            <% if (totalAttempts > 0) { %>
+            <a
+              href="/view-cvs/<%= position._id %>"
+              class="btn btn-warning"
+            >
+              📊 View Results (<%= completedAttempts %>)
+            </a>
+            <% } %> <% if (totalAttempts === 0) { %>
+            <button
+              onclick="deleteTest('<%= test._id %>', '<%= test.title %>')"
+              class="btn btn-danger"
+            >
+              🗑️ Delete Test
+            </button>
+            <% } else { %>
+            <button
+              class="btn btn-danger"
+              disabled
+              title="Cannot delete test with attempts"
+            >
+              🗑️ Delete (Has Attempts)
+            </button>
+            <% } %>
+
+            <button
+              onclick="toggleTestStatus('<%= test._id %>', <%= test.isActive %>)"
+              class="btn <%= test.isActive ? 'btn-warning' : 'btn-success' %>"
+            >
+              <%= test.isActive ? '⏸️ Deactivate' : '▶️ Activate' %>
+            </button>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Help Section -->
+        <div
+          style="
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+          "
+        >
+          <h4>💡 Test Management Tips</h4>
+          <ul style="color: #666; margin: 10px 0; padding-left: 20px">
+            <li>
+              <strong>Edit Tests:</strong> You can modify questions and settings
+              anytime
+            </li>
+            <li>
+              <strong>Delete Protection:</strong> Tests with candidate attempts
+              cannot be deleted
+            </li>
+            <li>
+              <strong>Active Status:</strong> Only active tests are available to
+              candidates
+            </li>
+            <li>
+              <strong>Results:</strong> View detailed AI analysis for completed
+              interviews
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+
+    <script>
+      // Delete test function
+      function deleteTest(testId, testTitle) {
+        if (
+          confirm(
+            `Are you sure you want to delete the test "${testTitle}"?\n\nThis action cannot be undone.`
+          )
+        ) {
+          fetch(`/delete-test/${testId}`, {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.message) {
+                alert(`✅ ${data.message}`);
+                location.reload();
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              alert("❌ Failed to delete test");
+            });
+        }
+      }
+
+      // Toggle test active status
+      function toggleTestStatus(testId, currentStatus) {
+        const action = currentStatus ? "deactivate" : "activate";
+        const actionText = currentStatus ? "deactivated" : "activated";
+
+        if (
+          confirm(
+            `Are you sure you want to ${action} this test?\n\n${
+              currentStatus
+                ? "Candidates will no longer be able to take this test."
+                : "Candidates will be able to take this test again."
+            }`
+          )
+        ) {
+          fetch(`/toggle-test-status/${testId}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ isActive: !currentStatus }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.message) {
+                alert(`✅ Test ${actionText} successfully`);
+                location.reload();
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              alert(`❌ Failed to ${action} test`);
+            });
+        }
+      }
+
+      // Log page load
+      console.log("📋 Test management page loaded");
+      <% if (test) { %>
+      console.log(
+        `📊 Found test "<%= test.title %>" for position: <%= position.title %>`
+      );
+      <% } else { %>
+      console.log(`📊 No test found for position: <%= position.title %>`);
+      <% } %>
+    </script>
+  </body>
+</html>

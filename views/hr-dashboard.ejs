@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR Dashboard - HireSmart</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/try.css" />
+    <link rel="stylesheet" href="/styles/hr-dashboard.css" />
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs') %>
+
+    <main>
+      <h1 class="section-title">HR Dashboard</h1>
+
+      <!-- Dashboard Statistics Cards -->
+      <div class="dashboard-cards">
+        <div class="dashboard-card">
+          <h3>Total Positions</h3>
+          <div class="stat-value"><%= totalPositions %></div>
+        </div>
+        <div class="dashboard-card">
+          <h3>Total CVs Received</h3>
+          <div class="stat-value"><%= totalCVs %></div>
+        </div>
+        <div class="dashboard-card">
+          <h3>Pending Reviews</h3>
+          <div class="stat-value"><%= pendingCVs %></div>
+        </div>
+      </div>
+
+      <!-- Company Information Section -->
+      <div class="company-section">
+        <h2 class="company-name"><%= companyName %></h2>
+
+        <!-- Create Position Button -->
+        <button class="create-position-btn" onclick="showCreatePositionForm()">
+          + Create New Position
+        </button>
+
+        <% if (positions && positions.length > 0) { %>
+        <!-- Positions Table -->
+        <table class="interview-table">
+          <thead>
+            <tr>
+              <th>Position Title</th>
+              <th>Location</th>
+              <th>Job Type</th>
+              <th>Experience Required</th>
+              <th>Status</th>
+              <th>Application Deadline</th>
+              <th>CVs Received</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% positions.forEach(position => { %>
+            <tr>
+              <td><%= position.title %></td>
+              <td><%= position.location %></td>
+              <td><%= position.jobType %></td>
+              <td><%= position.experienceRequired %> years</td>
+              <td>
+                <span
+                  style="
+                  padding: 4px 8px; 
+                  border-radius: 4px; 
+                  font-size: 0.85rem;
+                  background-color: <%= position.status === 'active' ? '#2ecc71' : position.status === 'closed' ? '#e74c3c' : '#f39c12' %>;
+                  color: white;
+                "
+                >
+                  <%= position.status.toUpperCase() %>
+                </span>
+              </td>
+              <td>
+                <%= new Date(position.applicationDeadline).toLocaleDateString()
+                %>
+              </td>
+              <td><%= position.totalCVs || 0 %></td>
+              <td>
+                <div class="position-actions">
+                  <button
+                    class="view-results-btn"
+                    onclick="viewCVs('<%= position._id %>')"
+                  >
+                    View CVs
+                  </button>
+                  <button
+                    class="view-results-btn"
+                    onclick="uploadCVs('<%= position._id %>')"
+                  >
+                    Upload CVs
+                  </button>
+                  <button
+                    class="view-results-btn"
+                    onclick="manageTests('<%= position._id %>')"
+                    style="background-color: <%= position.hasTest ? '#6f42c1' : '#28a745' %>"
+                  >
+                    <%= position.hasTest ? '📝 View/Edit Test' : '➕ Create Test' %>
+                  </button>
+                  <button
+                    class="delete-btn"
+                    onclick="deletePosition('<%= position._id %>')"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+        <% } else { %>
+        <div class="no-positions">
+          <p>
+            No positions created yet. Create your first position to start
+            receiving applications!
+          </p>
+        </div>
+        <% } %>
+      </div>
+    </main>
+
+    <%- include('./includes/footer.ejs') %>
+
+    <script>
+      function showCreatePositionForm() {
+        window.location.href = "/create-position";
+      }
+
+      function viewCVs(positionId) {
+        // Redirect to CV viewing page
+        window.location.href = `/view-cvs/${positionId}`;
+      }
+
+      function uploadCVs(positionId) {
+        // Redirect to CV upload page
+        window.location.href = `/upload-cvs/${positionId}`;
+      }
+
+      function manageTests(positionId) {
+        // Redirect to test management page
+        window.location.href = `/view-tests/${positionId}`;
+      }
+
+      function deletePosition(positionId) {
+        if (
+          confirm(
+            "Are you sure you want to delete this position? This will also delete all associated CVs."
+          )
+        ) {
+          fetch(`/delete-position/${positionId}`, {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.message) {
+                alert(data.message);
+                location.reload(); // Refresh the page
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              alert("Failed to delete position");
+            });
+        }
+      }
+    </script>
+  </body>
+</html>
